@@ -3,8 +3,7 @@ name: CI
 
 on: [pull_request, workflow_dispatch]  # yamllint disable-line rule:truthy
 
-permissions:
-  contents: read
+permissions: {}
 
 env:
   CI_SERVICED_IMAGE: registry.opensuse.org/home/szarate/branches/devel/openqa/ci/containers16.0/serviced:latest
@@ -12,6 +11,8 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: integration
