@@ -6,7 +6,7 @@ on: [pull_request, workflow_dispatch]  # yamllint disable-line rule:truthy
 permissions: {}
 
 env:
-  CI_SERVICED_IMAGE: registry.opensuse.org/home/szarate/branches/devel/openqa/ci/containers16.0/serviced:latest
+  CI_SERVICED_IMAGE: registry.opensuse.org/devel/openqa/ci/tooling/containers_16_1/serviced:latest
 
 jobs:
   test:
@@ -19,6 +19,3 @@ jobs:
         run: |
           podman pull ${CI_SERVICED_IMAGE}
           make test_docker PRIVILEGED_TESTS=1
-      - name: Hack reminder
-        if: ${{  contains(env.CI_SERVICED_IMAGE, 'home') }}
-        run: echo "::error file=.github/workflows/integration.yaml,line=10::This is a hack and must be restored to use devel:openQA:ci serviced"
