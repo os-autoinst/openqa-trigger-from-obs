@@ -2,9 +2,9 @@
 <?xml-model href="../openQA.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <openQA
     project_pattern="openSUSE:(?P&lt;version&gt;Factory):Staging:[A-Z]::product"
-    dist_path="product/iso"
+    dist_path="product/x86_64"
     archs="x86_64">
     <projects_enabled range="A..O"/>
-    <flavor name="offline-installer" distri="opensuse" iso="1" media1="0" sha="512"/>
-    <flavor name="offline-install" distri="microos" iso="1" media1="0" sha="512"/>
+    <flavor name="offline-installer" distri="opensuse" iso="1" media1="0" folder="*product*" sha="512"/>
+    <flavor name="offline-install" distri="microos" iso="1" media1="0" folder="*product*" sha="512"/>
 </openQA>
