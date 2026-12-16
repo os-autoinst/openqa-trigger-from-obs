@@ -6,6 +6,7 @@
     archs="x86_64">
     <projects_enabled range="A..O"/>
     <projects_enabled project="Rings:1-MinimalX"/>
+    <batch name="base">
     <flavor name="JeOS-for-kvm-and-xen" folder="kiwi-templates-Minimal:kvm-and-xen" staging_pattern="Tumbleweed-Minimal" iso1="Tumbleweed-DVD" distri="opensuse">
         <hdd filemask=".*Minimal.*kvm-and-xen.*\.qcow2$"/>
     </flavor>
@@ -18,8 +19,10 @@
     <!-- Hack: isos have to come last, otherwise they are missing somehow. -->
     <flavor name="Tumbleweed-DVD" distri="opensuse" iso="1" folder="*product*"/>
     <flavor name='MicroOS-DVD' distri="microos" iso="1" folder="*product*"/>
-
+    </batch>
+    <batch name="agama">
     <!-- goes to /openSUSE:Factory:Staging:J/images/x86_64/../../product/ -->
     <flavor name="offline-installer" distri="opensuse" iso="1" media1="0" folder="../../product/*/*product*" sha="512"/>
     <flavor name="offline-install" distri="microos" iso="1" media1="0" folder="../../product/*/*product*" sha="512"/>
+    </batch>
 </openQA>

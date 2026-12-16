@@ -1,0 +1,24 @@
+/usr/bin/openqa-cli api -X post isos?async=1 \
+ ARCH=x86_64 \
+ ASSET_512=TW-Staging:J-offline-installer-x86_64-Build5.1.install.iso.sha512 \
+ BUILD=J.5.1 \
+ CHECKSUM_ISO=$(cut -b-128 /var/lib/openqa/factory/other/TW-Staging:J-offline-installer-x86_64-Build5.1.install.iso.sha512 | grep -E '[0-9a-f]{5,40}' | head -n1) \
+ DISTRI=opensuse \
+ FLAVOR=Staging-offline-installer \
+ ISO=TW-Staging:J-offline-installer-x86_64-Build5.1.install.iso \
+ STAGING=J \
+ VERSION=Staging:J \
+ _OBSOLETE=1
+
+/usr/bin/openqa-cli api -X post isos?async=1 \
+ ARCH=x86_64 \
+ ASSET_512=TW-Staging:J-offline-installer-x86_64-Build5.1.install.iso.sha512 \
+ BUILD=J.5.1 \
+ CHECKSUM_ISO=$(cut -b-128 /var/lib/openqa/factory/other/TW-Staging:J-offline-installer-x86_64-Build5.1.install.iso.sha512 | grep -E '[0-9a-f]{5,40}' | head -n1) \
+ DISTRI=microos \
+ FLAVOR=Staging-offline-install \
+ ISO=TW-Staging:J-offline-installer-x86_64-Build5.1.install.iso \
+ STAGING=J \
+ VERSION=Staging:J \
+ _OBSOLETE=1
+
