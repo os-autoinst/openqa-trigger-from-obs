@@ -9,5 +9,5 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/git -C /opt/openqa-trigger-from-obs pull --quiet --rebase origin master
+ExecStart=/usr/bin/retry -r 3 -s 30 -- /usr/bin/git -C /opt/openqa-trigger-from-obs pull --quiet --rebase origin master
 User=geekotest
